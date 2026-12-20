@@ -1,183 +1,132 @@
-<div align="center">
+# ApnaStay
 
-# 🏡 ApnaStay
-### **Next-Generation Luxury Co-Living & Zero-Brokerage Rental Platform**
+ApnaStay is India's zero-brokerage rental and co-living platform. This repository is the **frontend**: a Next.js (App Router) web app that tenants and property owners use to browse listings, manage bookings and visits, and list properties. All data and authentication come from the headless WordPress backend in the companion repo, [`amannex/apnastay-cms`](https://github.com/amannex/apnastay-cms).
 
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-apnastay--eight.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://apnastay-eight.vercel.app)
-[![CI / CD](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/amannex/apnastay/actions)
-[![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Next.js 15+](https://img.shields.io/badge/Next.js_15+-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
-[![Oxlint](https://img.shields.io/badge/Linted_by-Oxlint-FF6B6B?style=for-the-badge)](https://oxc.rs/)
+## Tech stack
 
-<p align="center">
-  <b>ApnaStay</b> redefines urban residential rentals by combining <b>immersive Three.js 3D architectural walkthroughs</b>, an intelligent <b>AI Lifestyle Matchmaker</b>, and <b>100% zero-brokerage verified listings</b> across India's premier technology hubs.
-</p>
+| Area | Technology |
+| :--- | :--- |
+| Framework | Next.js 16 (App Router, webpack for dev/analyze), React 19, TypeScript 5 |
+| Styling | Tailwind CSS 3, `clsx`, `tailwind-merge` |
+| Animation / 3D | Framer Motion, GSAP, Lenis (smooth scroll), Three.js with `@react-three/fiber` and `drei` |
+| Maps | Leaflet (OpenStreetMap) by default; Google Maps / Places when `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` is set |
+| Icons | `lucide-react` |
+| Linting | Oxlint |
+| Hosting | Vercel |
 
----
+## Getting started
 
-</div>
+Requirements: Node.js 20 or newer and npm.
 
-## 🌟 Why ApnaStay?
-
-Traditional real estate rental platforms are plagued by fake photos, hidden brokerage commissions, and poor neighborhood transparency. **ApnaStay** solves this with:
-
-- **Zero Brokerage Guaranteed**: Direct-to-owner and managed residential rentals with transparent pricing formatted natively in Indian Rupees (`₹`).
-- **Real-Time Acoustics & Wi-Fi Audits**: Every listing is inspected for decibel levels (quiet WFH certification) and verified broadband fiber Wi-Fi speeds.
-- **Interactive 3D Architectural Walkthroughs**: WebGL-powered 3D models and interactive room explorers built with Three.js and `@react-three/fiber`.
-
----
-
-## ✨ Key Features & Capabilities
-
-### 🎮 Immersive Three.js 3D & Virtual Walkthroughs
-- **Interactive Architectural Viewer**: Explore room layouts, spatial depth, and lighting with real-time camera orbit controls and interactive hotspots.
-- **Cinematic Hero Experiences**: Features Foster architectural scenes, 2D/3D floor plan toggles, and ambient day/night lighting modes.
-
-### 🤖 AI Lifestyle Matchmaker
-- **Custom Lifestyle Profiling**: Multi-step interactive assistant that matches tenants based on quiet WFH acoustics, fiber Wi-Fi speeds, metro proximity, and natural lighting preferences.
-- **Smart Scoring Engine**: Ranks listings dynamically against personalized lifestyle and budget criteria.
-
-### ⚖️ Side-by-Side Property Comparison Matrix
-- **100% Aligned Row-by-Row Table**: Structured HTML comparison table guaranteeing horizontal alignment across prices, security deposits, Wi-Fi speeds, transit distances, and ApnaStay audit scores.
-- **Indian Rupee (`₹`) Localization**: Standardized Indian currency formatting across all rental cards, modals, and comparison tables (e.g., `₹0 Brokerage`, `₹15,800/mo`, `₹30,000 Refundable`).
-
-### 🏙️ Multi-City Explorer & Tech Hubs
-- **Curated Tech Neighborhoods**: Filter and explore verified properties across Gurgaon, Bengaluru, Mumbai, Pune, Hyderabad, and Delhi NCR.
-- **Live City Statistics**: Dynamic property counts, average monthly rentals, and neighborhood lifestyle scores.
-
-### 📰 Headless WordPress CMS & Journal
-- **Dynamic Content Ingestion**: Fetches live editorial articles, market insights, and co-living guides via the WordPress REST API (`wordpressCms.js`).
-- **Static Resilient Fallbacks**: Guarantees zero downtime with built-in fallback articles if external CMS endpoints are unreachable.
-
----
-
-## 🏗️ System Architecture & Component Map
-
-```
-                     +-----------------------------------+
-                     |         ApnaStay Web App           |
-                     |         (Next.js 15+ & TS)        |
-                     +-----------------+-----------------+
-                                       |
-          +----------------------------+----------------------------+
-          |                            |                            |
-+---------v---------+        +---------v---------+        +---------v---------+
-|   3D WebGL Core   |        |  AI & Matchmaking |        |  Property Matrix  |
-|   (Three.js/Drei) |        |    Engine Modal   |        |  (CompareDrawer)  |
-+---------+---------+        +---------+---------+        +---------+---------+
-          |                            |                            |
-          v                            v                            v
- FosterArchitecturalScene     Lifestyle Multi-Step UI      HTML Table Grid Layout
-    BuildingScene             Custom Weighted Scoring      ₹ Currency Formatting
-```
-
----
-
-## 🛠️ Technology Stack
-
-| Category | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend Framework** | **Next.js 15+ (App Router)** + **React 19** + **TypeScript 5.x** | Static & dynamic SEO-optimized routing with full type safety and server/client components |
-| **Styling & UI Design** | **Tailwind CSS** + **Lucide Icons** | Utility-first styling with responsive glassmorphic cards and badges |
-| **3D & WebGL Engine** | **Three.js** + `@react-three/fiber` | High-performance 3D canvas rendering and camera animations |
-| **Animation Library** | **GSAP** (GreenSock) | Smooth scroll-triggered animations and UI transitions |
-| **Linting & Quality** | **Oxlint** (`npm run lint`) | Ultra-fast Rust-based linter enforcing strict React Rules of Hooks |
-| **CI / CD Automation** | **GitHub Actions** + **Vercel** | Automated PR verification checks and zero-downtime production deployments |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- **Node.js**: Version `18.x`, `20.x` (LTS recommended), or higher
-- **npm**: Version `9.x` or higher
-
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/amannex/apnastay.git
 cd apnastay
-```
-
-### 2. Install Dependencies
-```bash
 npm install
-```
-
-### 3. Start the Development Server
-```bash
+cp .env.example .env.local   # then adjust values
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your web browser to explore the application locally.
 
----
+The dev server runs on [http://localhost:3000](http://localhost:3000). For full functionality, run the CMS locally as well (the defaults expect it on `http://localhost:8888`) or point the `NEXT_PUBLIC_*` URLs at `https://cms.apnastay.in`.
 
-## 🧪 Code Quality & Build Verification
+### Scripts
 
-ApnaStay enforces automated continuous integration checks. Before committing changes or submitting a Pull Request, run:
+| Command | What it does |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js dev server (`next dev --webpack`) |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run Oxlint |
+| `npm run analyze` | Production build with the bundle analyzer (`ANALYZE=true`) |
 
-```bash
-# Run the Oxlint linter (verifies React hooks, syntax, and unused variables)
-npm run lint
+There is no `test` script. The property-engine test files under `src/features/properties/__tests__/` are not wired into an npm script or test runner.
 
-# Build production bundle and verify zero bundling errors
-npm run build
+## Environment variables
+
+Copy `.env.example` to `.env.local`. Names only are listed here; see `.env.example` and `src/config/site.ts` for defaults.
+
+| Variable | Purpose |
+| :--- | :--- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical frontend URL. Falls back to the Vercel URL, then `https://apnastay.in` in production, then `http://localhost:3000` |
+| `NEXT_PUBLIC_WP_API_URL` | WordPress REST base (`.../wp-json`). Defaults to `https://cms.apnastay.in/wp-json` in production, `http://localhost:8888/wp-json` in dev |
+| `NEXT_PUBLIC_APNASTAY_API_URL` | ApnaStay custom API base. Defaults to `<WP_API_URL>/apnastay/v1` |
+| `NEXT_PUBLIC_WP_ADMIN_URL` | WordPress admin URL (admins are redirected here after login) |
+| `WP_WEBHOOK_SECRET` | Shared secret for the `/api/revalidate-blog` webhook. **Set this explicitly in every deployed environment**: the code falls back to a hard-coded default if it is unset |
+| `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` | Optional. Enables Google Maps and Places autocomplete instead of Leaflet/OpenStreetMap |
+| `MAINTENANCE_MODE` | Set to `true` to enable maintenance mode (see below) |
+| `NEXT_PUBLIC_MAINTENANCE_MODE` | Alternative to `MAINTENANCE_MODE`; either one being `true` enables it |
+| `MAINTENANCE_BYPASS_TOKEN` | Token for the maintenance bypass link. If unset, a built-in default is used, so set your own in production |
+
+`MAINTENANCE_MODE`, `NEXT_PUBLIC_MAINTENANCE_MODE` and `MAINTENANCE_BYPASS_TOKEN` are read by `src/middleware.ts` but are not listed in `.env.example`.
+
+## Relationship with the CMS (`apnastay-cms`)
+
+The CMS is a WordPress install with the ApnaStay core plugin. The frontend talks to it over REST:
+
+- **ApnaStay API** (`/wp-json/apnastay/v1`): auth (`/auth/login`, `/auth/register`, `/auth/logout`, `/auth/me`, `/auth/switch-role`, password reset), users, properties, and owner dashboard data. Used from `src/features/auth/api.ts` and `src/features/properties/`.
+- **WordPress REST API** (`/wp-json`): journal/blog posts, fetched in `src/services/wordpressCms.ts` with 60-second ISR revalidation and static fallback articles if the CMS is unreachable.
+- **Cache purge webhook**: the CMS calls `POST /api/revalidate-blog` with the header `x-apnastay-webhook-key` set to `WP_WEBHOOK_SECRET`. This revalidates `/journal` and `/journal/[slug]`.
+- **Images**: `next.config.ts` allows remote images from `cms.apnastay.in`, `images.unsplash.com`, local CMS ports `8888`, and any other HTTPS host.
+
+## Authentication and session cookies
+
+- Auth requests use `credentials: 'include'`. The CMS issues the real **HttpOnly** `apnastay_session` cookie on its own host (`cms.apnastay.in`).
+- The frontend host cannot see that cookie, so after `/auth/me` confirms a session, `src/lib/auth/session.ts` sets a non-secret **marker cookie** named `apnastay_session` (value `1`, 14 days, `SameSite=Lax`, `Secure` on HTTPS) on the frontend host. It only drives routing and UI; the CMS authorizes every API call.
+- The marker is cleared on logout, and when `/auth/me` returns 401/403 or no user.
+- `src/middleware.ts` and the server layouts for `(tenant)`, `(owner)` and `/list-apnastay` treat a user as signed in if `apnastay_session` is present (and not `deleted`) or a `wordpress_logged_in_*` cookie exists.
+- Unauthenticated visits to `/dashboard/*` or `/owner/*` redirect to `/login?redirect=<path>` (or to `/register?role=property_owner` for `/properties/new`). Short aliases such as `/favorites`, `/my-visits`, `/profile` and `/owner/properties` redirect to their dashboard pages.
+- After login, the role decides the landing page: tenants go to `/properties`, owners to `/owner/dashboard`, administrators to the WordPress admin.
+
+## Maintenance mode
+
+Set `MAINTENANCE_MODE=true` (or `NEXT_PUBLIC_MAINTENANCE_MODE=true`) and redeploy or restart. Behaviour, from `src/middleware.ts`:
+
+- Pages redirect (307) to `/maintenance`.
+- `/api/*` returns HTTP 503 JSON with `Retry-After: 3600`.
+- Visit any URL with `?bypass=<MAINTENANCE_BYPASS_TOKEN>` to set a 24-hour HttpOnly bypass cookie (`apnastay_maintenance_bypass`) for yourself. Use `?bypass=off` or `?bypass=clear` to remove it.
+- With maintenance mode off, `/maintenance` redirects to `/` outside development.
+
+`NEXT_PUBLIC_MAINTENANCE_MODE` is inlined at build time for client code, so changing it needs a new build; the middleware also reads `MAINTENANCE_MODE` at runtime.
+
+## Project structure
+
+```
+src/
+├── app/                 # App Router routes
+│   ├── (public)/        # properties, [city], [city]/[slug], about
+│   ├── (auth)/          # login, register, forgot/reset password
+│   ├── (tenant)/        # /dashboard/* (server-side auth guard)
+│   ├── (owner)/         # /owner/dashboard/* (server-side auth guard)
+│   ├── journal/         # CMS-backed blog
+│   ├── api/revalidate-blog/  # ISR webhook for the CMS
+│   ├── maintenance/     # maintenance page
+│   └── cities, how-it-works, why-apnastay, who-we-are, list-apnastay, admin, ...
+├── components/          # UI: hero, sections, layout, properties, auth, dashboard, ai, search
+├── features/
+│   ├── auth/            # API client, permissions, types
+│   └── properties/      # property engine (Property > Unit > Bed), listing wizard, detail views, tests
+├── lib/auth/            # session sync, role helpers, route guards
+├── services/            # WordPress CMS client with fallbacks
+├── config/site.ts       # single source of truth for URLs and env resolution
+├── context/             # AppContext, AuthContext
+├── data/, types/, views/, styles/, assets/
+└── middleware.ts        # maintenance mode, route aliases, auth redirects
+docs/                    # production checklist and property engine guide
 ```
 
----
+## Deployment (Vercel)
 
-## 📁 Repository Structure
+The app is deployed on Vercel as a standard Next.js project (no `vercel.json`). Production serves from `https://apnastay.in`, with the CMS at `https://cms.apnastay.in`.
 
-```
-apnastay/
-├── .github/
-│   └── workflows/
-│       └── ci.yml             # GitHub Actions CI workflow (Oxlint + Next.js Build)
-├── src/
-│   ├── app/                   # Next.js 15+ App Router layouts & route handlers
-│   │   ├── properties/        # Dynamic SEO property routes & listings
-│   │   ├── cities/            # Tech hubs & city directory routes
-│   │   ├── journal/           # Blog & legal articles routes
-│   │   ├── why-apnastay/       # Zero-brokerage mission page
-│   │   ├── layout.tsx         # Root layout with metadata & fonts
-│   │   └── page.tsx           # Home page route handler
-│   ├── components/
-│   │   ├── ai/                # AI Lifestyle Matchmaker modal & scoring logic
-│   │   ├── auth/              # Authentication & User Role modals
-│   │   ├── hero3d/            # Interactive Three.js 3D scenes & architectural viewers
-│   │   ├── layout/            # AppShell, Navbar, Footer, and interactive drawers
-│   │   ├── properties/        # Featured properties, PropertyModal, CompareDrawer
-│   │   └── sections/          # AppLaunchBanner, ExploreCities, BlogSection
-│   ├── context/               # Global AppContext state provider
-│   ├── types/                 # TypeScript interfaces and type definitions
-│   ├── views/                 # Reusable page views (HomePage, PropertiesPage, etc.)
-│   └── services/              # WordPress REST API client & static fallbacks
-├── next.config.ts             # Next.js 15+ compiler & bundle configuration
-├── tsconfig.json              # TypeScript 5.x compiler options
-└── tailwind.config.js         # Custom theme tokens, fonts, and animation utilities
-```
+1. Import the repo in Vercel; the Next.js framework preset needs no custom build settings (`npm run build`).
+2. Set the environment variables above in the Vercel project settings, especially `NEXT_PUBLIC_WP_API_URL`, `NEXT_PUBLIC_APNASTAY_API_URL`, `NEXT_PUBLIC_WP_ADMIN_URL`, `NEXT_PUBLIC_SITE_URL` and `WP_WEBHOOK_SECRET`.
+3. Toggle `MAINTENANCE_MODE` there to take the site down or bring it back.
+4. Configure the CMS webhook to call `https://<frontend-host>/api/revalidate-blog` with the secret header.
+5. Because the CMS and frontend are on different hosts, the CMS must allow credentialed CORS requests from the frontend origin for cookie auth to work.
 
----
+## Contributing
 
-## 🌐 Live Deployment
-- **Live Production URL**: [https://apnastay-eight.vercel.app](https://apnastay-eight.vercel.app)
-- **Deployment Platform**: Vercel
-- **Continuous Deployment**: Deploys automatically upon merging Pull Requests into the `main` branch.
+Work on a feature branch rather than `main`, and run `npm run lint && npm run build` before opening a pull request. See `.agents/AGENTS.md` for the repository's agent rules and `docs/` for deeper guides.
 
----
+## License
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m "feat: add amazing feature"`)
-4. Verify code quality (`npm run lint && npm run build`)
-5. Push to your branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request on GitHub
-
----
-
-## 📄 License
-© 2026 **ApnaStay**. All rights reserved. Built with precision for modern luxury co-living.
+© 2026 ApnaStay. All rights reserved.
