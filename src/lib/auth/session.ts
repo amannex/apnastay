@@ -50,6 +50,25 @@ export async function syncSessionUser(onUserUpdate: (user: UserProfile | null) =
  */
 export function setCachedSession(user: UserProfile | null): void {
   cachedSessionUser = user;
+  syncSessionMarkerCookie(Boolean(user));
+}
+
+/**
+ * The CMS issues the real HttpOnly `apnastay_session` cookie on its own host
+ * (cms.apnastay.in), so server-side checks running on the frontend host
+ * (middleware, /list-apnastay, owner/tenant layouts) cannot see it and treated
+ * logged-in users as signed out. Mirror a non-secret marker cookie on the
+ * frontend host whenever the authoritative /auth/me session is confirmed.
+ * It only drives routing; every API call is still authorized by the CMS.
+ */
+function syncSessionMarkerCookie(isSignedIn: boolean): void {
+  if (typeof document === 'undefined') return;
+  const secure = typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : '';
+  if (isSignedIn) {
+    document.cookie = `apnastay_session=1; Path=/; Max-Age=${60 * 60 * 24 * 14}; SameSite=Lax${secure}`;
+  } else {
+    document.cookie = 'apnastay_session=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+  }
 }
 
 /**
